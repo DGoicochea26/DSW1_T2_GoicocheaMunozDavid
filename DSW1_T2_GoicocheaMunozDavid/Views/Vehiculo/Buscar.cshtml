@@ -1,0 +1,63 @@
+@model IEnumerable<Vehiculo>
+@{
+    ViewData["Title"] = "Buscar vehículo";
+}
+
+<h1>Buscar vehículo</h1>
+
+<form asp-action="Buscar" method="get" class="formulario formulario-busqueda">
+    <div class="campo">
+        <label for="marca">Marca</label>
+        <input id="marca" name="marca" type="text" maxlength="60" value="@ViewData["Marca"]" />
+    </div>
+    <div class="campo">
+        <label for="modelo">Modelo</label>
+        <input id="modelo" name="modelo" type="text" maxlength="60" value="@ViewData["Modelo"]" />
+    </div>
+    <div class="acciones">
+        <button type="submit" class="boton boton-primario">Buscar</button>
+        <a class="boton" asp-action="Index">Volver al listado</a>
+    </div>
+</form>
+
+@if (Model != null)
+{
+    if (!Model.Any())
+    {
+        <p class="vacio">No se encontraron vehículos con esa marca y modelo. Pruebe con menos datos.</p>
+    }
+    else
+    {
+        <div class="tabla-contenedor">
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Placa</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Año</th>
+                        <th class="derecha">Precio</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var vehiculo in Model)
+                    {
+                        <tr>
+                            <td>@vehiculo.Placa</td>
+                            <td>@vehiculo.Marca</td>
+                            <td>@vehiculo.Modelo</td>
+                            <td>@vehiculo.Anio</td>
+                            <td class="derecha">@vehiculo.Precio.ToString("N2")</td>
+                            <td><span class="estado estado-@vehiculo.Estado.ToLowerInvariant()">@vehiculo.Estado</span></td>
+                            <td>
+                                <a class="boton boton-chico" asp-action="Detalle" asp-route-id="@vehiculo.Id">Ver detalle</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}

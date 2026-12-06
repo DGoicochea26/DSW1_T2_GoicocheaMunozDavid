@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Gestión de vehículos</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="barra">
+        <div class="contenedor barra-contenido">
+            <a class="barra-titulo" asp-controller="Vehiculo" asp-action="Index">Gestión de vehículos</a>
+            <nav class="barra-enlaces">
+                <a asp-controller="Vehiculo" asp-action="Index">Listado</a>
+                <a asp-controller="Vehiculo" asp-action="Crear">Registrar</a>
+                <a asp-controller="Vehiculo" asp-action="Buscar">Buscar y reservar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor contenido">
+        @if (TempData["Exito"] is string mensajeExito)
+        {
+            <div class="alerta alerta-exito" role="status">@mensajeExito</div>
+        }
+        @if (TempData["Error"] is string mensajeError)
+        {
+            <div class="alerta alerta-error" role="alert">@mensajeError</div>
+        }
+
+        @RenderBody()
+    </main>
+
+    <script src="~/js/site.js"></script>
+</body>
+</html>

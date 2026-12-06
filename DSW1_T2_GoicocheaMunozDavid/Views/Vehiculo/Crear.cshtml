@@ -1,0 +1,17 @@
+@model Vehiculo
+@{
+    ViewData["Title"] = "Registrar vehículo";
+}
+
+<h1>Registrar vehículo</h1>
+
+<form asp-action="Crear" method="post" class="formulario">
+    <div asp-validation-summary="All" class="alerta alerta-error"></div>
+
+    <partial name="_CamposVehiculo" model="Model" />
+
+    <div class="acciones">
+        <button type="submit" class="boton boton-primario">Registrar vehículo</button>
+        <a class="boton" asp-action="Index">Cancelar</a>
+    </div>
+</form>

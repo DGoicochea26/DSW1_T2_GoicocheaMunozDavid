@@ -1,0 +1,67 @@
+@model IEnumerable<Vehiculo>
+@{
+    ViewData["Title"] = "Vehículos";
+}
+
+<div class="encabezado">
+    <h1>Vehículos</h1>
+    <div class="acciones">
+        <a class="boton boton-primario" asp-action="Crear">Registrar vehículo</a>
+        <a class="boton" asp-action="Buscar">Buscar y reservar</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="vacio">No hay vehículos registrados. Use «Registrar vehículo» para agregar el primero.</p>
+}
+else
+{
+    <div class="tabla-contenedor">
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Placa</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Año</th>
+                    <th class="derecha">Precio</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var vehiculo in Model)
+                {
+                    <tr>
+                        <td>@vehiculo.Id</td>
+                        <td>@vehiculo.Placa</td>
+                        <td>@vehiculo.Marca</td>
+                        <td>@vehiculo.Modelo</td>
+                        <td>@vehiculo.Anio</td>
+                        <td class="derecha">@vehiculo.Precio.ToString("N2")</td>
+                        <td><span class="estado estado-@vehiculo.Estado.ToLowerInvariant()">@vehiculo.Estado</span></td>
+                        <td>
+                            <div class="acciones-fila">
+                                <a class="boton boton-chico" asp-action="Detalle" asp-route-id="@vehiculo.Id">Detalle</a>
+                                <a class="boton boton-chico" asp-action="Editar" asp-route-id="@vehiculo.Id">Editar</a>
+                                @if (vehiculo.Estado == EstadoVehiculo.Reservado)
+                                {
+                                    <form asp-action="FinalizarReserva" asp-route-id="@vehiculo.Id" method="post"
+                                          data-confirmar="¿Finalizar la reserva del vehículo @(vehiculo.Placa)?">
+                                        <button type="submit" class="boton boton-chico">Finalizar reserva</button>
+                                    </form>
+                                }
+                                <form asp-action="Eliminar" asp-route-id="@vehiculo.Id" method="post"
+                                      data-confirmar="¿Eliminar el vehículo @(vehiculo.Placa)? Esta acción no se puede deshacer.">
+                                    <button type="submit" class="boton boton-chico boton-peligro">Eliminar</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

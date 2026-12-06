@@ -1,0 +1,18 @@
+@model Vehiculo
+@{
+    ViewData["Title"] = "Editar vehículo";
+}
+
+<h1>Editar vehículo <span class="id-registro">Id @Model.Id</span></h1>
+
+<form asp-action="Editar" method="post" class="formulario">
+    <div asp-validation-summary="All" class="alerta alerta-error"></div>
+
+    <input type="hidden" name="Id" value="@Model.Id" />
+    <partial name="_CamposVehiculo" model="Model" />
+
+    <div class="acciones">
+        <button type="submit" class="boton boton-primario">Guardar cambios</button>
+        <a class="boton" asp-action="Index">Cancelar</a>
+    </div>
+</form>

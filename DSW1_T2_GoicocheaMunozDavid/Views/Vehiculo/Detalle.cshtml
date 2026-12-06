@@ -1,0 +1,53 @@
+@model Vehiculo
+@{
+    ViewData["Title"] = "Detalle del vehículo";
+}
+
+<h1>Detalle del vehículo <span class="id-registro">Id @Model.Id</span></h1>
+
+<dl class="detalle">
+    <dt>Placa</dt>
+    <dd>@Model.Placa</dd>
+    <dt>Marca</dt>
+    <dd>@Model.Marca</dd>
+    <dt>Modelo</dt>
+    <dd>@Model.Modelo</dd>
+    <dt>Año</dt>
+    <dd>@Model.Anio</dd>
+    <dt>Precio</dt>
+    <dd>@Model.Precio.ToString("N2")</dd>
+    <dt>Estado</dt>
+    <dd><span class="estado estado-@Model.Estado.ToLowerInvariant()">@Model.Estado</span></dd>
+</dl>
+
+@if (Model.Estado == EstadoVehiculo.Disponible)
+{
+    <p class="nota">Este vehículo está disponible para reserva.</p>
+}
+else if (Model.Estado == EstadoVehiculo.Reservado)
+{
+    <p class="nota">Este vehículo ya está reservado. Puede finalizar la reserva cuando el cliente lo devuelva.</p>
+}
+else
+{
+    <p class="nota">Este vehículo está en mantenimiento y no se puede reservar.</p>
+}
+
+<div class="acciones">
+    @if (Model.Estado == EstadoVehiculo.Disponible)
+    {
+        <form asp-action="Reservar" asp-route-id="@Model.Id" method="post"
+              data-confirmar="¿Reservar el vehículo @(Model.Placa)?">
+            <button type="submit" class="boton boton-primario">Reservar vehículo</button>
+        </form>
+    }
+    else if (Model.Estado == EstadoVehiculo.Reservado)
+    {
+        <form asp-action="FinalizarReserva" asp-route-id="@Model.Id" method="post"
+              data-confirmar="¿Finalizar la reserva del vehículo @(Model.Placa)?">
+            <button type="submit" class="boton boton-primario">Finalizar reserva</button>
+        </form>
+    }
+    <a class="boton" asp-action="Buscar">Nueva búsqueda</a>
+    <a class="boton" asp-action="Index">Volver al listado</a>
+</div>
